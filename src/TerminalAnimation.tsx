@@ -5,7 +5,7 @@ const COMMAND = "python cli.py serve";
 
 // 日志内容
 const LOG_LINES = [
-  "2026-02-16 19:27:14 [info     ] command_registry_loaded        alias_count=18 command_count=10",
+  "2026-02-16 19:27:14         [info] command_registry_loaded        alias_count=18 command_count=10",
   "2026-02-16T11:27:16.602407Z [info] tokens_loaded [services.auth.jwt_handler] count=26",
   "2026-02-16T11:27:16.606375Z [info] application_starting [__main__] default_provider=deepseek dev_mode=True host=0.0.0.0 port=8080 version=2.2.0 worker_count=2",
   "2026-02-16T11:27:16.607468Z [info] llm_warmup_starting [services.agent.providers] default_provider=deepseek",
@@ -20,6 +20,135 @@ const LOG_LINES = [
   "2026-02-16T11:27:50.892687Z [info] server listening on 0.0.0.0:8080 [websockets.server]",
   "2026-02-16T11:27:50.893338Z [info] websocket_server_started [services.websocket.server] dev_mode=False host=0.0.0.0 port=8080",
   "2026-02-16T11:27:50.894125Z [info] application_started [__main__]",
+  "(.venv) PS E:\\Python_JavaScript\\mcbe_ai_agent> cat",
+  "",
+  "cmdlet Get-Content at command pipeline position 1",
+  "Supply values for the following parameters:",
+  "Path[0]:",
+  "Get-Content: Cannot bind argument to parameter 'Path' because it is an empty array.",
+  "(.venv) PS E:\\Python_JavaScript\\mcbe_ai_agent> cat .\\.env",
+  "# MCBE AI Agent 配置",
+  "",
+  "# 服务器配置",
+  "HOST=0.0.0.0",
+  "PORT=8080",
+  "",
+  "# 认证配置",
+  "SECRET_KEY=change-me-in-production",
+  "WEBSOCKET_PASSWORD=123456",
+  "",
+  "# DeepSeek 配置",
+  "DEEPSEEK_API_KEY=sk-1d7e38dc6c0c4c0faa51e8388c48d332",
+  "",
+  "# OpenAI 配置 (可选)",
+  "# OPENAI_API_KEY=your-api-key-here",
+  "",
+  "# Anthropic 配置 (可选)",
+  "# ANTHROPIC_API_KEY=your-api-key-here",
+  "",
+  "# 默认 LLM 提供商",
+  "DEFAULT_PROVIDER=deepseek",
+  "",
+  "# Worker 配置",
+  "LLM_WORKER_COUNT=2",
+  "QUEUE_MAX_SIZE=100",
+  "",
+  "# 流式输出配置",
+  "STREAM_SENTENCE_MODE=true  # true=开启流式并按完整句子输出，false=关闭流式并在完成后按句子分批输出",
+  "",
+  "# LLM 预热配置",
+  "# LLM_WARMUP_ENABLED=true  # 是否在启动时预热 LLM 模型（默认为 true）",
+  "",
+  "# 日志配置",
+  "LOG_LEVEL=INFO",
+  "ENABLE_FILE_LOGGING=true",
+  "",
+  "# WebSocket 消息去重配置",
+  "DEDUP_EXTERNAL_MESSAGES=true  # 是否排除sender为\"外部\"且事件为PlayerMessage的重复消息",
+  "",
+  "# 是否启用 WebSocket 原始日志",
+  "ENABLE_WS_RAW_LOG=false",
+  "",
+  "# 是否启用 LLM 原始日志",
+  "ENABLE_LLM_RAW_LOG=false",
+  "",
+  "# 开发模式 - 跳过身份验证，仅用于本地开发调试",
+  "DEV_MODE=true",
+  "",
+  "# MCP 服务器配置",
+  "MCP_ENABLED=false  # 是否启用 MCP 服务器集成",
+  "2026-02-16 19:27:14         [info] command_registry_loaded        alias_count=18 command_count=10",
+  "2026-02-16T11:27:16.602407Z [info] tokens_loaded [services.auth.jwt_handler] count=26",
+  "2026-02-16T11:27:16.606375Z [info] application_starting [__main__] default_provider=deepseek dev_mode=True host=0.0.0.0 port=8080 version=2.2.0 worker_count=2",
+  "2026-02-16T11:27:16.607468Z [info] llm_warmup_starting [services.agent.providers] default_provider=deepseek",
+  "2026-02-16T11:27:16.614014Z [info] creating_deepseek_model [services.agent.providers] model=deepseek-chat",
+  "2026-02-16T11:27:25.668803Z [info] llm_warmup_completed [services.agent.providers] model=deepseek-chat provider=deepseek",
+  "2026-02-16T11:27:26.487341Z [info] mcp_server_created [services.agent.mcp] args=['-y', '@modelcontextprotocol/server-filesystem', 'E:/Python_JavaScript/mcbe_ai_agent/data'] command=npx mode=stdio server=filesystem",
+  "2026-02-16T11:27:26.488155Z [info] mcp_toolsets_loaded [services.agent.mcp] count=1 servers=['filesystem']",
+  "2026-02-16T11:27:34.538808Z [info] chat_agent_initialized [services.agent.core] mcp_toolsets_count=1",
+  "2026-02-16T11:27:34.539403Z [info] agent_manager_initialized [__main__] mcp_toolsets_count=1",
+  "2026-02-16T11:27:42.468373Z [info] worker_started [services.agent.worker] worker_id=0",
+  "2026-02-16T11:27:50.888497Z [info] worker_started [services.agent.worker] worker_id=1",
+  "2026-02-16T11:27:50.892687Z [info] server listening on 0.0.0.0:8080 [websockets.server]",
+  "2026-02-16T11:27:50.893338Z [info] websocket_server_started [services.websocket.server] dev_mode=False host=0.0.0.0 port=8080",
+  "2026-02-16T11:27:50.894125Z [info] application_started [__main__]",
+  "(.venv) PS E:\\Python_JavaScript\\mcbe_ai_agent> cat",
+  "",
+  "cmdlet Get-Content at command pipeline position 1",
+  "Supply values for the following parameters:",
+  "Path[0]:",
+  "Get-Content: Cannot bind argument to parameter 'Path' because it is an empty array.",
+  "(.venv) PS E:\\Python_JavaScript\\mcbe_ai_agent> cat .\\.env",
+  "# MCBE AI Agent 配置",
+  "",
+  "# 服务器配置",
+  "HOST=0.0.0.0",
+  "PORT=8080",
+  "",
+  "# 认证配置",
+  "SECRET_KEY=change-me-in-production",
+  "WEBSOCKET_PASSWORD=123456",
+  "",
+  "# DeepSeek 配置",
+  "DEEPSEEK_API_KEY=sk-xxxxxxxxx",
+  "",
+  "# OpenAI 配置 (可选)",
+  "# OPENAI_API_KEY=your-api-key-here",
+  "",
+  "# Anthropic 配置 (可选)",
+  "# ANTHROPIC_API_KEY=your-api-key-here",
+  "",
+  "# 默认 LLM 提供商",
+  "DEFAULT_PROVIDER=deepseek",
+  "",
+  "# Worker 配置",
+  "LLM_WORKER_COUNT=2",
+  "QUEUE_MAX_SIZE=100",
+  "",
+  "# 流式输出配置",
+  "STREAM_SENTENCE_MODE=true  # true=开启流式并按完整句子输出，false=关闭流式并在完成后按句子分批输出",
+  "",
+  "# LLM 预热配置",
+  "# LLM_WARMUP_ENABLED=true  # 是否在启动时预热 LLM 模型（默认为 true）",
+  "",
+  "# 日志配置",
+  "LOG_LEVEL=INFO",
+  "ENABLE_FILE_LOGGING=true",
+  "",
+  "# WebSocket 消息去重配置",
+  "DEDUP_EXTERNAL_MESSAGES=true  # 是否排除sender为\"外部\"且事件为PlayerMessage的重复消息",
+  "",
+  "# 是否启用 WebSocket 原始日志",
+  "ENABLE_WS_RAW_LOG=false",
+  "",
+  "# 是否启用 LLM 原始日志",
+  "ENABLE_LLM_RAW_LOG=false",
+  "",
+  "# 开发模式 - 跳过身份验证，仅用于本地开发调试",
+  "DEV_MODE=true",
+  "",
+  "# MCP 服务器配置",
+  "MCP_ENABLED=false  # 是否启用 MCP 服务器集成",
 ];
 
 // 颜色定义
@@ -169,7 +298,7 @@ const TerminalWindow = () => {
   const pauseAfterTyping = Math.round(0.5 * fps);
   const outputStart = typingEnd + pauseAfterTyping;
   
-  const outputLineInterval = Math.round(0.05 * fps);
+  const outputLineInterval = Math.round(0.1 * fps);// 终端每行输出时间
   
   const rotateDuration = Math.round(8 * fps);
 
@@ -251,6 +380,15 @@ const TerminalWindow = () => {
   const cursorVisible = isTyping || isPaused;
   const cursorOpacity = isTyping ? 1 : (isPaused ? cursorBlink : 0);
 
+  // ========== 样式常量 ==========
+  const terminalWidth = 1200;
+  const terminalPadding = 32;
+  const lineHeight = 1.5;
+  const fontSize = 18;
+  const linePxHeight = fontSize * lineHeight;
+  const maxVisibleLines = 24; // 最多显示25行日志
+  const contentHeight = maxVisibleLines * linePxHeight + 40; // 内容区域高度
+
   // ========== 日志输出 ==========
   const visibleLogLines = LOG_LINES.map((logLine, index) => {
     const lineStart = outputStart + index * outputLineInterval;
@@ -271,11 +409,16 @@ const TerminalWindow = () => {
     };
   });
 
-  // ========== 样式常量 ==========
-  const terminalWidth = 1200;
-  const terminalPadding = 32;
-  const lineHeight = 1.5;
-  const fontSize = 18;
+  // ========== 计算可见日志行数和滚动偏移 ==========
+  const commandLineCount = 1; // 命令行占1行
+  const visibleLogCount = visibleLogLines.filter(l => l.opacity > 0).length;
+  const totalVisibleLines = commandLineCount + visibleLogCount;
+  
+  // 当行数超过最大显示行数时，计算滚动偏移
+  const needsScroll = totalVisibleLines > maxVisibleLines;
+  const scrollOffset = needsScroll 
+    ? (totalVisibleLines - maxVisibleLines) * linePxHeight 
+    : 0;
 
   return (
     <div
@@ -392,37 +535,45 @@ const TerminalWindow = () => {
               fontFamily: FONT_FAMILY,
               fontSize: `${fontSize}px`,
               lineHeight: lineHeight,
-              minHeight: "520px",
+              height: `${contentHeight}px`,
               color: COLORS.text,
               textAlign: "left",
               background: "linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(252,252,254,0.5) 100%)",
+              overflow: "hidden",
             }}
           >
-            {/* 命令提示符和输入 */}
-            <div style={{ display: "flex", alignItems: "center", marginBottom: "10px" }}>
-              <span style={{ color: "#10b981", marginRight: "8px", fontWeight: 600 }}>$</span>
-              <span style={{ color: COLORS.text, fontFamily: FONT_FAMILY }}>{typedCommand}</span>
-              <Cursor visible={cursorVisible} opacity={cursorOpacity} />
-            </div>
-
-            {/* 日志输出 */}
-            {visibleLogLines.map(({ parsed, opacity }, index) => (
-              <div
-                key={index}
-                style={{
-                  whiteSpace: "pre-wrap",
-                  wordBreak: "break-all",
-                  opacity: opacity,
-                  marginBottom: "3px",
-                }}
-              >
-                {parsed.map((segment, segIndex) => (
-                  <span key={segIndex} style={{ color: segment.color, fontFamily: FONT_FAMILY }}>
-                    {segment.text}
-                  </span>
-                ))}
+            {/* 滚动容器 */}
+            <div
+              style={{
+                transform: `translateY(${-scrollOffset}px)`,
+              }}
+            >
+              {/* 命令提示符和输入 */}
+              <div style={{ display: "flex", alignItems: "center", marginBottom: "10px" }}>
+                <span style={{ color: "#10b981", marginRight: "8px", fontWeight: 600 }}>$</span>
+                <span style={{ color: COLORS.text, fontFamily: FONT_FAMILY }}>{typedCommand}</span>
+                <Cursor visible={cursorVisible} opacity={cursorOpacity} />
               </div>
-            ))}
+
+              {/* 日志输出 */}
+              {visibleLogLines.map(({ parsed, opacity }, index) => (
+                <div
+                  key={index}
+                  style={{
+                    whiteSpace: "pre-wrap",
+                    wordBreak: "break-all",
+                    opacity: opacity,
+                    marginBottom: "3px",
+                  }}
+                >
+                  {parsed.map((segment, segIndex) => (
+                    <span key={segIndex} style={{ color: segment.color, fontFamily: FONT_FAMILY }}>
+                      {segment.text}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
