@@ -1,4 +1,4 @@
-import { useVideoConfig, interpolate, useCurrentFrame, Easing } from "remotion";
+import { useVideoConfig, interpolate, useCurrentFrame, Easing, spring } from "remotion";
 
 // 命令内容
 const COMMAND = "python cli.py serve";
@@ -271,12 +271,12 @@ const Cursor = ({ visible, opacity }: { visible: boolean; opacity: number }) => 
     <span
       style={{
         display: "inline-block",
-        width: "9px",
-        height: "17px",
+        width: "11px",
+        height: "20px",
         backgroundColor: "#000000",
-        marginLeft: "1px",
+        marginLeft: "2px",
         opacity: opacity,
-        borderRadius: "1px",
+        borderRadius: "2px",
       }}
     />
   );
@@ -298,72 +298,62 @@ const TerminalWindow = () => {
   const pauseAfterTyping = Math.round(0.5 * fps);
   const outputStart = typingEnd + pauseAfterTyping;
   
-  const outputLineInterval = Math.round(0.1 * fps);// 终端每行输出时间
+  const outputLineInterval = Math.round(0.08 * fps);// 终端每行输出时间
   
   const rotateDuration = Math.round(8 * fps);
 
-  // ========== 入场动画 - 摄像机推镜效果 ==========
-  // 使用 easeInOutCubic 曲线，入场时间延长 1.5 倍
-  const entranceProgress = interpolate(
+  // ========== 入场动画 - 使用Spring实现平滑入场 ==========
+  // 使用spring动画替代interpolate，实现更自然的物理动画效果
+  // damping: 200 提供平滑无弹跳的入场效果
+  const entranceSpring = spring({
     frame,
-    [0, 1.5 * entranceEnd],
-    [0, 1],
-    {
-      easing: Easing.inOut(Easing.cubic),
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    }
-  );
+    fps,
+    config: { damping: 200 },
+    durationInFrames: Math.round(1.2 * fps), // 1.2秒入场时间
+  });
 
-  // Y 轴位移 - 终端从屏幕底部外进入
+  // Y 轴位移 - 终端从屏幕底部外平滑进入
   const translateY = interpolate(
-    entranceProgress,
+    entranceSpring,
     [0, 1],
-    [height + 100, 120],
+    [height + 150, 80],
     { extrapolateRight: "clamp" }
   );
 
   // ========== 摄像机缩放动画 - 推镜效果 ==========
-  // 初始时终端较小（摄像机远），然后放大（摄像机推近）
+  // 使用spring实现摄像机推近效果，从远处推近到正常大小
   const cameraScale = interpolate(
-    entranceProgress,
-    [0, 0.6, 1],
-    [0.6, 1.03, 1],
-    { 
-      extrapolateRight: "clamp",
-      easing: Easing.out(Easing.cubic)
-    }
+    entranceSpring,
+    [0, 1],
+    [0.75, 1],
+    { extrapolateRight: "clamp" }
   );
 
-  // 持续的微放大动画
+  // 持续的微放大动画 - 在入场完成后开始
   const scaleBreath = interpolate(
     frame,
-    [entranceEnd, entranceEnd + rotateDuration],
+    [Math.round(1.2 * fps), Math.round(1.2 * fps) + rotateDuration],
     [1, 1.02],
     { extrapolateRight: "clamp", extrapolateLeft: "clamp" }
   );
 
   const scale = cameraScale * scaleBreath;
 
-  // ========== 3D透视旋转 - 使用 easeInOutQuad 曲线 ==========
-  const terminalRotateX = 2;
+  // ========== 3D透视旋转 - 使用spring实现平滑旋转 ==========
+  const terminalRotateX = 3;
   
-  // 旋转进度使用平滑曲线
-  const rotateProgress = interpolate(
-    frame,
-    [entranceEnd, entranceEnd + rotateDuration],
-    [0, 1],
-    { 
-      extrapolateRight: "clamp",
-      extrapolateLeft: "clamp",
-      easing: Easing.inOut(Easing.quad)
-    }
-  );
+  // 旋转动画使用spring，在入场完成后开始
+  const rotateSpring = spring({
+    frame: frame - Math.round(1.2 * fps),
+    fps,
+    config: { damping: 150, stiffness: 80 },
+    durationInFrames: rotateDuration,
+  });
   
   const terminalRotateY = interpolate(
-    rotateProgress,
+    rotateSpring,
     [0, 1],
-    [10, -10]
+    [12, -12]
   );
 
   // ========== 打字机效果 ==========
@@ -381,13 +371,13 @@ const TerminalWindow = () => {
   const cursorOpacity = isTyping ? 1 : (isPaused ? cursorBlink : 0);
 
   // ========== 样式常量 ==========
-  const terminalWidth = 1200;
-  const terminalPadding = 32;
-  const lineHeight = 1.5;
-  const fontSize = 18;
+  const terminalWidth = 1400;
+  const terminalPadding = 36;
+  const lineHeight = 1.6;
+  const fontSize = 20;
   const linePxHeight = fontSize * lineHeight;
-  const maxVisibleLines = 24; // 最多显示25行日志
-  const contentHeight = maxVisibleLines * linePxHeight + 40; // 内容区域高度
+  const maxVisibleLines = 25; // 最多显示28行日志
+  const contentHeight = maxVisibleLines * linePxHeight + 48; // 内容区域高度
 
   // ========== 日志输出 ==========
   const visibleLogLines = LOG_LINES.map((logLine, index) => {
@@ -468,12 +458,12 @@ const TerminalWindow = () => {
           {/* 标题栏 */}
           <div
             style={{
-              height: "46px",
+              height: "52px",
               background: "linear-gradient(180deg, rgba(250, 250, 251, 0.98) 0%, rgba(245, 245, 247, 0.98) 100%)",
               display: "flex",
               alignItems: "center",
-              padding: "0 14px",
-              gap: "8px",
+              padding: "0 18px",
+              gap: "10px",
               borderBottom: "1px solid rgba(0, 0, 0, 0.06)",
             }}
           >
@@ -481,13 +471,13 @@ const TerminalWindow = () => {
             <div
               style={{
                 display: "flex",
-                gap: "8px",
+                gap: "10px",
               }}
             >
               <div
                 style={{
-                  width: "12px",
-                  height: "12px",
+                  width: "14px",
+                  height: "14px",
                   borderRadius: "50%",
                   background: "linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%)",
                   boxShadow: "0 1px 2px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3)",
@@ -495,8 +485,8 @@ const TerminalWindow = () => {
               />
               <div
                 style={{
-                  width: "12px",
-                  height: "12px",
+                  width: "14px",
+                  height: "14px",
                   borderRadius: "50%",
                   background: "linear-gradient(135deg, #ffd93d 0%, #f5c400 100%)",
                   boxShadow: "0 1px 2px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3)",
@@ -504,8 +494,8 @@ const TerminalWindow = () => {
               />
               <div
                 style={{
-                  width: "12px",
-                  height: "12px",
+                  width: "14px",
+                  height: "14px",
                   borderRadius: "50%",
                   background: "linear-gradient(135deg, #6bcb77 0%, #5ab868 100%)",
                   boxShadow: "0 1px 2px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3)",
@@ -517,7 +507,7 @@ const TerminalWindow = () => {
               style={{
                 flex: 1,
                 textAlign: "center",
-                fontSize: "13px",
+                fontSize: "14px",
                 color: "#8e8e93",
                 fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
                 fontWeight: 500,

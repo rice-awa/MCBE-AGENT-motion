@@ -304,30 +304,104 @@ mcbe-promo-video/
 
 ---
 
-## 🎨 视觉风格指南
+## 🎨 视觉风格指南 (Vercel / Geist Design System)
 
-### 色彩方案
+> 基于 **Vercel Design System (Geist 风格)** 的重构方案。强调**极致的黑白灰单色美学**，利用高对比度、精细的 1px 边框、几何线条和排版来构建视觉张力。
+>
+> 严格遵守"无蓝紫、无绿色"限制，使用**纯白光**作为主要视觉引导，辅以极少量的**琥珀橙**（象征 Minecraft 的火把/熔岩/红石能量）作为唯一交互点缀。
+
+### 🌑 色彩方案 (Extreme Minimalist & Industrial)
+
+这套配色完全摒弃了传统的"科技蓝/紫"，转而使用黑、白、深灰构建严谨的工程感。
+
 ```css
-/* 主色调 - Minecraft风格 + 科技感 */
---color-primary: #5D8C3A;        /* Minecraft草地绿 */
---color-secondary: #8B7355;      /* 泥土棕 */
---color-accent: #00D4FF;         /* 科技蓝 */
---color-dark: #1A1A2E;           /* 深蓝黑背景 */
---color-light: #E8E8E8;          /* 浅色文字 */
---color-gold: #FFD700;           /* 强调金 */
---color-deepseek: #4D6BFA;       /* DeepSeek蓝 */
+:root {
+  /* 基底 - 极致深黑 */
+  --geist-background: #000000;     /* 纯黑背景 */
+  --geist-surface: #0A0A0A;        /* 组件背景 */
+  --geist-accents-1: #111111;      /* 极深灰（用于次级背景） */
+  --geist-accents-2: #333333;      /* 边框色 (1px Border) */
+  --geist-accents-5: #888888;      /* 辅助文字/图标 */
+
+  /* 前景 - 纯粹对比 */
+  --geist-foreground: #FFFFFF;     /* 主标题/高亮内容 */
+
+  /* 唯一强调色 - 能量/警示 (替代原本的绿/蓝) */
+  /* 选用琥珀橙/熔岩色，既符合Minecraft元素，又是Vercel风格中常用的高亮色 */
+  --geist-highlight: #F5A623;      /* Amber - 用于光标/运行状态/重点 */
+  --geist-error: #FF0000;          /* Red - 仅用于错误演示 */
+
+  /* 品牌色映射 (去色处理) */
+  --brand-mcbe: #FFFFFF;           /* Minecraft 转为纯白几何体 */
+  --brand-pydantic: #FFFFFF;       /* Logo转为单色白或灰 */
+}
 ```
 
-### 字体建议
-- **标题**: `Inter` 或 `JetBrains Mono` (科技感)
-- **代码**: `Fira Code` 或 `Source Code Pro`
-- **Minecraft风格**: `Minecraftia` 或 `VT323`
+### 📐 视觉元素与材质
 
-### 动画原则
-1. **入场**: 使用 `spring({damping: 200})` 平滑入场
-2. **强调**: 使用 `spring({damping: 20, stiffness: 200})` 弹性强调
-3. **转场**: 使用 `linearTiming` 或 `springTiming` 控制节奏
-4. **所有动画基于 `useCurrentFrame()`**，禁止CSS动画
+| 元素 | 规范 | 说明 |
+|------|------|------|
+| **极细边框** | `1px solid #333` | 所有的卡片、窗口、代码块必须有此边框，代表精确 |
+| **网格背景** | `#333` `20px × 20px` 细线 | 透明度极低（5%-10%），创造工程蓝图感 |
+| **纯色遮罩** | `linear-gradient(180deg, #fff, #888)` | 大标题使用渐变填充，`-webkit-background-clip: text` |
+| **无模糊** | Sharp Edges | 去除玻璃拟态的模糊效果，强调锐利边缘 |
+| **光线追踪线条** | White Glow on Gray Path | 架构图中连接线使用白色流光在灰色轨道上移动 |
+
+### ⌨️ 字体与排版
+
+| 用途 | 字体 | 规范 |
+|------|------|------|
+| **主标题** | `Inter` 或 `Geist Sans` | 紧凑、加粗、负字间距 `letter-spacing: -0.04em` |
+| **代码/数字** | `Geist Mono` 或 `JetBrains Mono` | 纯单色配色 |
+| **代码高亮** | Grayscale + Bold | 见下方主题 |
+
+**代码高亮主题 (Grayscale + Bold)**:
+- 关键字: **Bold White**
+- 字符串: `Gray (#888)`
+- 注释: `Dark Gray (#444)`
+- 光标: **Solid Amber Block (`#F5A623`)** - 高频闪烁
+
+### 🎬 动效与转场 (Snappy & Mechanical)
+
+| 效果类型 | 实现方式 | 参数 |
+|----------|----------|------|
+| **贝塞尔曲线** | Ease-InOut-Cubic | 快、干脆、机械感 `cubic-bezier(0.65, 0, 0.35, 1)` |
+| **蒙版揭示** | Mask Reveal | 矩形蒙版从下向上滑出 + 透明度变化 |
+| **边框高亮** | Border Flash | 边框瞬间变为白色 → 慢慢褪回灰色（无光晕） |
+| **光标闪烁** | Amber Block | 纯橙色矩形块，高频闪烁模拟终端 |
+
+---
+
+### 🔄 各段落场景实现规范
+
+#### ① 引子/氛围铺垫段
+
+- **背景**: `#000000` 纯黑 + 极淡网格 `#333` (5% opacity)
+- **方块构建**: Minecraft 方块转为白色几何轮廓，无纹理
+- **标题**: 纯白渐变文字，负字间距
+
+#### ② 过渡/Build-up段 (架构展示)
+
+- **架构图**: 节点为黑底白边 (`1px solid #333`) 矩形卡片
+- **连接线**: 白色光点沿灰色路径 (`#333`) 快速移动
+- **强调效果**: 消息到达时边框瞬间变白 → 淡回灰色
+
+#### ③ 主体第一段 (PydanticAI 代码)
+
+- **终端窗口**: `border: 1px solid #444` 黑底白字
+- **代码**: 纯黑白灰，光标为橙色闪烁块
+- **LLM 图标**: 全部处理为纯白色 SVG 轮廓
+
+#### ④ Minecraft 游戏交互
+
+- **游戏画面**: 背景，上覆半透明黑蒙版 (`#000000` opacity 0.8)
+- **聊天框**: Vercel 风格黑底白边浮窗，屏幕底部中央
+- **文字流**: 纯白打字机效果，关键信息加粗，无彩色高亮
+
+#### ⑤ 尾声/收束段
+
+- **结尾卡片**: 极简黑底 + 1px 白边
+- **粒子效果**: 白色小方块，无模糊，机械感运动
 
 ---
 
